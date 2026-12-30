@@ -3,12 +3,14 @@ package com.example.dto;
 import org.h2.tools.Server;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
 @SpringBootApplication
+@EnableJpaAuditing
 public class DtoApplication {
 
     public static void main(String[] args) throws SQLException {
