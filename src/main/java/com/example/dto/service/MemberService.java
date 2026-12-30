@@ -1,7 +1,7 @@
 package com.example.dto.service;
 
 import com.example.dto.dto.MemberDto;
-import com.example.dto.dto.MemberFrom;
+import com.example.dto.dto.MemberForm;
 import com.example.dto.model.Member;
 import com.example.dto.repository.ArticleRepository;
 import com.example.dto.repository.AuthorityRepository;
@@ -32,11 +32,11 @@ public class MemberService {
                 .build();
     }
 
-    public MemberDto create(MemberFrom memberFrom){
+    public MemberDto create(MemberForm memberForm){
         Member member = Member.builder()
-                .name(memberFrom.getName())
-                .password(passwordEncoder.encode(memberFrom.getPassword()))
-                .email(memberFrom.getEmail()).build();
+                .name(memberForm.getName())
+                .password(passwordEncoder.encode(memberForm.getPassword()))
+                .email(memberForm.getEmail()).build();
         memberRepository.save(member);
         return mapToMemberDto(member);
     }

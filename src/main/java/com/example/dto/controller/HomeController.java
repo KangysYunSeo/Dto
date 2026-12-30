@@ -1,7 +1,6 @@
 package com.example.dto.controller;
 
-import com.example.dto.dto.MemberFrom;
-import com.example.dto.model.Member;
+import com.example.dto.dto.MemberForm;
 import com.example.dto.service.MemberService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -32,12 +31,12 @@ public class HomeController {
     }
 
     @GetMapping("/signup")
-    public String getMemberAdd(@ModelAttribute("member")MemberFrom memberFrom) {
+    public String getMemberAdd(@ModelAttribute("member") MemberForm memberForm) {
         return "signup";
     }
 
     @PostMapping("/signup")
-    public String postMemberAdd(@Valid @ModelAttribute("member") MemberFrom memberForm, BindingResult bindingResult) {
+    public String postMemberAdd(@Valid @ModelAttribute("member") MemberForm memberForm, BindingResult bindingResult) {
         if (memberForm.getPassword() == null || memberForm.getPassword().trim().length() < 8) {
             bindingResult.rejectValue("password", "NotBlank", "패스워드를 8글자 이상 입력하세요");
         }

@@ -1,13 +1,21 @@
 package com.example.dto.config;
 
-import jakarta.servlet.http.HttpServlet;
+import com.example.demo.model.MemberUser;
+import com.example.dto.model.Authority;
+import com.example.dto.model.Member;
+import com.example.dto.repository.AuthorityRepository;
+import com.example.dto.repository.MemberRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.util.List;
 
 import static org.springframework.security.config.Customizer.withDefaults;
 
@@ -42,5 +50,17 @@ public class SecurityConfiguration {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public UserDetailsService userDetailsService(MemberRepository memberRepository, AuthorityRepository authorityRepository) {
+        return new UserDetailsService() {
+            @Override
+            public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+                Member member = memberRepository.findByEmail(username).orElseThrow();
+                List<Authority> authorities = authorityRepository.findByMember(member);
+                return new MemberUser(member, authorities);
+            }
+        };
     }
 }
