@@ -19,7 +19,7 @@ public class DtoApplication {
         Connection conn = DriverManager.getConnection(
                 "jdbc:h2:mem:demo;DB_CLOSE_DELAY=-1",
                 "sa",
-                "sa1234"
+                ""
         );
 
         // H2 TCP 서버 실행
