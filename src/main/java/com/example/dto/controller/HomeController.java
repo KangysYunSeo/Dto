@@ -1,9 +1,15 @@
 package com.example.dto.controller;
 
+import com.example.dto.dto.MemberFrom;
+import com.example.dto.model.Member;
 import com.example.dto.service.MemberService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 @RequiredArgsConstructor
@@ -23,5 +29,28 @@ public class HomeController {
     @GetMapping("/logout")
     public String getLogout() {
         return "logout";
+    }
+
+    @GetMapping("/signup")
+    public String getMemberAdd(@ModelAttribute("member")MemberFrom memberFrom) {
+        return "signup";
+    }
+
+    @PostMapping("/signup")
+    public String postMemberAdd(@Valid @ModelAttribute("member") MemberFrom memberForm, BindingResult bindingResult) {
+        if (memberForm.getPassword() == null || memberForm.getPassword().trim().length() < 8) {
+            bindingResult.rejectValue("password", "NotBlank", "패스워드를 8글자 이상 입력하세요");
+        }
+        if (!memberForm.getPassword().equals(memberForm.getPasswordConfirm())) {
+            bindingResult.rejectValue("passwordConfirm", "MissMatch", "입력하신 패스워드가 다릅니다");
+        }
+        if (memberService.findByEmail(memberForm.getEmail()).isPresent()) {
+            bindingResult.rejectValue("email", "AlreadyExist", "사용중인 이메일입니다");
+        }
+        if (bindingResult.hasErrors()) {
+            return "signup";
+        }
+        memberService.create(memberForm);
+        return "redirect:/";
     }
 }
