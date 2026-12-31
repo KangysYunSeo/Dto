@@ -1,6 +1,6 @@
 package com.example.dto.config;
 
-import com.example.demo.model.MemberUser;
+import com.example.dto.model.MemberUser;
 import com.example.dto.model.Authority;
 import com.example.dto.model.Member;
 import com.example.dto.repository.AuthorityRepository;
