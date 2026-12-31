@@ -1,7 +1,9 @@
 package com.example.dto.controller;
 
 import com.example.dto.dto.ArticleDto;
+import com.example.dto.dto.ArticleForm;
 import com.example.dto.model.Article;
+import com.example.dto.model.MemberUser;
 import com.example.dto.service.ArticleService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -9,11 +11,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -42,5 +43,17 @@ public class ArticleController {
         Page<ArticleDto> page = articleService.findAll(pageable);
         model.addAttribute("page", page);
         return "article-list";
+    }
+
+    @GetMapping("/add")
+    public String getArticleAdd(@ModelAttribute("article") ArticleForm articleForm){
+        articleForm.setDescription("바르고 고운 말을 사용하여 주세요^^");
+        return "article-add";
+    }
+
+    @PostMapping("/add")
+    public String postArticleAdd(@ModelAttribute("article") ArticleForm articleForm, @AuthenticationPrincipal MemberUser user) {
+        articleService.create(user.getId(), articleForm);
+        return "redirect:/article/list";
     }
 }

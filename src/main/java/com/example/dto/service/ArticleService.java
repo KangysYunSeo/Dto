@@ -1,7 +1,10 @@
 package com.example.dto.service;
 
 import com.example.dto.dto.ArticleDto;
+import com.example.dto.dto.ArticleForm;
+import com.example.dto.dto.ArticleForm;
 import com.example.dto.model.Article;
+import com.example.dto.model.Member;
 import com.example.dto.repository.ArticleRepository;
 import com.example.dto.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
@@ -42,5 +45,15 @@ public class ArticleService {
 
     public Page<ArticleDto> findAll(Pageable pageable) {
         return articleRepository.findAll(pageable).map(this::mapToArticleDto);
+    }
+
+    public ArticleDto create(Long id, ArticleForm articleFrom){
+        Member member = memberRepository.findById(id).orElseThrow();
+        Article article = Article.builder()
+                .title(articleFrom.getTitle())
+                .description(articleFrom.getDescription())
+                .member(member).build();
+        articleRepository.save(article);
+        return mapToArticleDto(article);
     }
 }
