@@ -31,4 +31,10 @@ public class ArticleService {
     public List<ArticleDto> findAll(){
         return articleRepository.findAll().stream().map(this::mapToArticleDto).toList();
     }
+
+    public ArticleDto findById(Long id){
+        return articleRepository
+                .findById(id)
+                .map(this::mapToArticleDto).orElseThrow();
+    }
 }
