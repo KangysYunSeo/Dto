@@ -5,6 +5,8 @@ import com.example.dto.model.Article;
 import com.example.dto.repository.ArticleRepository;
 import com.example.dto.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -36,5 +38,9 @@ public class ArticleService {
         return articleRepository
                 .findById(id)
                 .map(this::mapToArticleDto).orElseThrow();
+    }
+
+    public Page<ArticleDto> findAll(Pageable pageable) {
+        return articleRepository.findAll(pageable).map(this::mapToArticleDto);
     }
 }
