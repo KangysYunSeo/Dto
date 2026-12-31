@@ -7,6 +7,8 @@ import com.example.dto.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ArticleService {
@@ -24,5 +26,9 @@ public class ArticleService {
                 .name(article.getMember().getName())
                 .email(article.getMember().getEmail())
                 .build();
+    }
+
+    public List<ArticleDto> findAll(){
+        return articleRepository.findAll().stream().map(this::mapToArticleDto).toList();
     }
 }

@@ -1,5 +1,6 @@
 package com.example.dto.config;
 
+import com.example.dto.model.MemberUser;
 import com.example.dto.model.MemberUserDetails;
 import com.example.dto.model.Authority;
 import com.example.dto.model.Member;
@@ -22,19 +23,13 @@ import static org.springframework.security.config.Customizer.withDefaults;
 @Configuration
 public class SecurityConfiguration {
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
-        throws Exception{
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(withDefaults())
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/",
-                                "/article/list",
-                                "/article/content")
-                        .permitAll()
-                        .requestMatchers("/member/**")
-                        .hasAuthority("ROLE_ADMIN")
-                        .requestMatchers("/signup")
-                        .permitAll()
+                        .requestMatchers("/", "/article/list", "/article/content", "/image/**").permitAll()
+                        .requestMatchers("/member/**").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/signup").permitAll()
                         .anyRequest().authenticated())
                 .httpBasic(withDefaults())
                 .formLogin(form -> form
@@ -47,6 +42,7 @@ public class SecurityConfiguration {
                         .permitAll());
         return http.build();
     }
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -59,7 +55,7 @@ public class SecurityConfiguration {
             public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
                 Member member = memberRepository.findByEmail(username).orElseThrow();
                 List<Authority> authorities = authorityRepository.findByMember(member);
-                return new MemberUserDetails(member, authorities);
+                return new MemberUser(member, authorities);
             }
         };
     }
