@@ -1,6 +1,6 @@
 package com.example.dto.config;
 
-import com.example.dto.model.MemberUser;
+import com.example.dto.model.MemberUserDetails;
 import com.example.dto.model.Authority;
 import com.example.dto.model.Member;
 import com.example.dto.repository.AuthorityRepository;
@@ -59,7 +59,7 @@ public class SecurityConfiguration {
             public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
                 Member member = memberRepository.findByEmail(username).orElseThrow();
                 List<Authority> authorities = authorityRepository.findByMember(member);
-                return new MemberUser(member, authorities);
+                return new MemberUserDetails(member, authorities);
             }
         };
     }
